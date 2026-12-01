@@ -261,7 +261,7 @@
 
                         <div class="pt-2 border-t border-[#d2d2d7]/60">
                             <button onclick="openCertificateModal()" class="w-full text-xs text-[#0071e3] hover:underline font-medium flex items-center justify-between py-1">
-                                <span>공식 AI 감정 인증서 발급 및 공유하기</span>
+                                <span>공식 AI 감정 인증서 발급 및 저장하기</span>
                                 <span>›</span>
                             </button>
                         </div>
@@ -519,10 +519,10 @@
                     <p id="certDesc" class="text-xs text-[#6e6e73] leading-relaxed"></p>
                 </div>
 
-                <!-- 공식 인장 및 1,000원 유료 감정서 판매 안내 -->
+                <!-- 공식 인장 및 감정서 활용 안내 -->
                 <div class="bg-[#f5f5f7] rounded-xl p-4 flex items-center justify-between gap-4 border border-[#d2d2d7]/60">
                     <p class="text-[10.5px] text-[#6e6e73] leading-relaxed">
-                        무결성 검증 해시와 3대 정밀 진단 리포트가 포함된 <strong class="text-[#1d1d1f] font-semibold">공식 디지털 감정서를 1,000원</strong>에 발급받으세요. 판매글에 첨부해 구매자 신뢰도를 높이고 빠른 거래 성사를 유도할 수 있습니다. (내부 기판·배터리 등 비가시적 요소는 대면 확인 권장)
+                        무결성 검증 해시와 3대 정밀 진단 리포트가 포함된 <strong class="text-[#1d1d1f] font-semibold">공식 디지털 감정서</strong>를 저장해 보세요. 판매글에 첨부해 구매자 신뢰도를 높이고 빠른 거래 성사를 유도할 수 있습니다. (내부 기판·배터리 등 비가시적 요소는 대면 확인 권장)
                     </p>
                     <div class="shrink-0 flex flex-col items-center justify-center w-16 h-16 rounded-full border-2 border-[#0071e3]/70 text-[#0071e3] select-none">
                         <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -536,7 +536,7 @@
                 <!-- 하단 액션 버튼 -->
                 <div class="flex gap-2.5 pt-1">
                     <button onclick="copyCertificateSummary()" class="flex-1 bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-xs py-3 rounded-lg transition-colors">
-                        공식 AI 감정서 구매하기 · 1,000원
+                        감정서 저장하기
                     </button>
                     <button onclick="closeCertificateModal()" class="px-5 bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] font-medium text-xs py-3 rounded-lg transition-colors">
                         닫기
@@ -1146,7 +1146,7 @@
                 + `━━━━━━━━━━━━━━━━━━━━━━\n`
                 + `* ValueScan Vision Engine v3.8 기반 실거래 데이터 검증 완료`;
             navigator.clipboard.writeText(certText);
-            alert("공식 AI 감정서(1,000원) 발급이 완료되어 전문이 클립보드에 복사되었습니다.");
+            alert("공식 AI 감정서가 저장(클립보드 복사)되었습니다.");
         }
 
         function openPartnerBuyModal() {
