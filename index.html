@@ -451,7 +451,7 @@
                                 <span class="text-[#6e6e73] block">AI 외관 상태 판정</span>
                                 <span id="certGradeCriteria" class="text-[11px] text-[#6e6e73] mt-0.5 block">외관 결함 및 구성품 기준</span>
                             </div>
-                            <strong id="certGrade" class="text-sm font-bold text-[#0071e3] bg-[#0071e3]/10 px-2.5 py-1 rounded-md shrink-0">A+ 등급</strong>
+                            <strong id="certGrade" class="text-sm font-bold text-[#0071e3] bg-[#0071e3]/10 px-2.5 py-1 rounded-md shrink-0">A 등급</strong>
                         </div>
                         <div class="border-t border-[#d2d2d7]/50 pt-2.5 flex justify-between items-center">
                             <span class="text-[#6e6e73]">AI 공식 적정 기준가</span>
@@ -571,7 +571,7 @@
                 price: 780000,
                 minPrice: 720000,
                 maxPrice: 850000,
-                grade: "A+ 등급",
+                grade: "A 등급",
                 prob: "92%",
                 pHistory: [840000, 820000, 800000],
                 img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJiZL6UOmsw_objnCwknvyZkpOJFiNY-AU22QyXLOTBg&s=10"
@@ -603,11 +603,11 @@
             headphone: {
                 name: "소니 WH-1000XM5 무선 노이즈캔슬링 헤드폰",
                 category: "음향기기 / 헤드폰",
-                description: "정품 케이스 및 케이블 포함 풀박스, 이어패드 가죽 갈라짐 없는 A+급",
+                description: "정품 케이스 및 케이블 포함 풀박스, 이어패드 가죽 갈라짐 없는 A급",
                 price: 260000,
                 minPrice: 230000,
                 maxPrice: 290000,
-                grade: "A+ 등급",
+                grade: "A 등급",
                 prob: "88%",
                 pHistory: [285000, 275000, 268000],
                 img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
@@ -861,7 +861,12 @@
 4. 모든 업로드된 품목에 대해 최근 3개월간의 한국 중고 시장 실거래 시세 추이(pHistory: [3개월 전 평균가, 2개월 전 평균가, 1개월 전 평균가])를 반드시 원 단위 순수 숫자로 산출하세요.
   - 플래그십 그래픽카드(RTX 5090/5080/4090 등), 닌텐도 스위치 2 등 공급 부족·높은 수요로 시세가 오르는 인기 품목은 pHistory[0] < pHistory[1] < pHistory[2] < price 형태의 상승 추세로 반영하세요.
   - 스마트폰, 일반 노트북, 음향기기, 생활가전처럼 시간이 지나며 감가상각되는 품목은 pHistory[0] > pHistory[1] > pHistory[2] > price 형태의 하락 추세로 반영하세요.
-5. 사람, 부동산/건물, 불법·거래금지 품목은 price: 0, minPrice: 0, maxPrice: 0, grade: "거래 불가", prob: "0%", pHistory: [0, 0, 0]으로 반환하세요.
+5. 상태 등급(grade)은 반드시 다음 5가지 중 하나만 정확히 사용하세요:
+  - "S 등급": 신품급 최상 컨디션 (외관 결함 없음)
+  - "A 등급": 양호 컨디션 (미세 사용감 및 생활기스 수준)
+  - "B 등급": 보통 컨디션 (뚜렷한 사용감·스크래치 존재하나 정상 작동)
+  - "C 등급": 하급 컨디션 (외관 손상·파손이 크거나 수리가 필요한 상태)
+  - "거래 불가": 사람, 부동산/건물, 불법·거래금지 품목 (이 경우 price: 0, minPrice: 0, maxPrice: 0, prob: "0%", pHistory: [0, 0, 0]으로 반환)
 
 반드시 마크다운 문법(\`\`\`json 등) 없이 순수 JSON 문자열로만 응답하세요:
 {
@@ -871,7 +876,7 @@
   "price": 적정시세숫자,
   "minPrice": 최소시세숫자,
   "maxPrice": 최대시세숫자,
-  "grade": "상태 등급(예: S 등급, A+ 등급, A 등급)",
+  "grade": "S 등급 또는 A 등급 또는 B 등급 또는 C 등급 또는 거래 불가",
   "prob": "90%",
   "pHistory": [3개월전실거래가숫자, 2개월전실거래가숫자, 1개월전실거래가숫자]
 }`;
@@ -982,6 +987,7 @@
                 /불가|금지/.test(`${data.grade || ''} ${data.category || ''} ${data.name || ''}`);
 
             if (isUnsellable) {
+                data.grade = '거래 불가';
                 data.prob = '0%';
                 data.scores = {
                     exterior: 0,
@@ -989,11 +995,14 @@
                     defense: 0
                 };
             } else if (!data.scores) {
-                const isS = (data.grade || '').includes('S');
+                const g = (data.grade || '').toUpperCase();
+                const isS = g.includes('S');
+                const isA = g.includes('A');
+                const isB = g.includes('B');
                 data.scores = {
-                    exterior: isS ? 97 : 92,
-                    demand: parseInt(data.prob) || 90,
-                    defense: isS ? 93 : 87
+                    exterior: isS ? 97 : (isA ? 90 : (isB ? 78 : 62)),
+                    demand: parseInt(data.prob) || 88,
+                    defense: isS ? 94 : (isA ? 86 : (isB ? 74 : 58))
                 };
             }
 
@@ -1098,17 +1107,18 @@
 
         function getGradeCriteriaText(grade) {
             const g = (grade || '').toUpperCase();
+            if (g.includes('불가')) return '중고 거래 불가 품목 · 시세 산정 제외 대상';
             if (g.includes('S')) return '신품급 최상 컨디션 · 외관 결함 없음';
-            if (g.includes('A+')) return '우수 컨디션 · 미세 사용감 외 양호';
-            if (g.includes('A')) return '양호 컨디션 · 정상 작동 및 생활기스';
-            return '실사용 가능 컨디션 · 외관 사용감 반영';
+            if (g.includes('A')) return '양호 컨디션 · 미세 사용감 및 생활기스 수준';
+            if (g.includes('B')) return '보통 컨디션 · 사용감·스크래치 있으나 정상 작동';
+            return '하급 컨디션 · 외관 손상 또는 수리 권장 상태';
         }
 
         function openCertificateModal() {
             if (!currentItemData) return;
             const validDate = new Date();
             validDate.setDate(validDate.getDate() + 14);
-            const scores = currentItemData.scores || { exterior: 92, demand: 90, defense: 87 };
+            const scores = currentItemData.scores || { exterior: 90, demand: 88, defense: 86 };
 
             document.getElementById('certItemImg').src = currentItemData.img;
             document.getElementById('certSerial').innerText = currentItemData.serial;
@@ -1137,7 +1147,7 @@
             if (!currentItemData) return;
             const validDate = new Date();
             validDate.setDate(validDate.getDate() + 14);
-            const scores = currentItemData.scores || { exterior: 92, demand: 90, defense: 87 };
+            const scores = currentItemData.scores || { exterior: 90, demand: 88, defense: 86 };
             const certHash = generateCertHash(currentItemData);
 
             const certText = `[ValueScan 공식 AI 비전 감정서]\n`
