@@ -83,7 +83,6 @@
             100% { top: 99%; }
         }
 
-        /* 스크롤바 최소화 */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -96,7 +95,6 @@
 </head>
 <body class="bg-white text-[#1d1d1f] min-h-screen pb-24">
 
-    <!-- 슬림 반투명 글로벌 내비게이션 -->
     <header class="apple-nav border-b border-[#d2d2d7]/60 sticky top-0 z-30">
         <div class="max-w-[980px] mx-auto px-5 h-12 flex items-center justify-between">
             <div class="flex items-center gap-2 cursor-pointer" onclick="resetScanner()">
@@ -119,17 +117,14 @@
         </div>
     </header>
 
-    <!-- 상단 서브 리본 배너 -->
     <div class="bg-[#f5f5f7] border-b border-[#d2d2d7]/40 py-2.5 px-4 text-center">
         <p class="text-xs text-[#1d1d1f]">
             AI 비전 분석으로 내 물건의 정확한 중고 시세를 확인하고, 당근마켓 판매 등록부터 제휴 즉시 매입까지 한 번에 진행하세요.
         </p>
     </div>
 
-    <!-- 메인 컨테이너 (980px 그리드) -->
     <main class="max-w-[980px] mx-auto px-5 pt-10">
 
-        <!-- Hero 타이틀 섹션 -->
         <section class="mb-10">
             <span class="text-xs font-semibold text-[#bf4800] tracking-wide">AI Vision Appraisal</span>
             <h1 class="text-[36px] sm:text-[44px] font-bold tracking-tight text-[#1d1d1f] leading-[1.1] mt-1">
@@ -140,11 +135,9 @@
             </p>
         </section>
 
-        <!-- 업로드 및 프리셋 선택 영역 -->
         <section class="pb-12 border-b border-[#d2d2d7]/60">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
 
-                <!-- 좌측: 사진 업로드 카드 -->
                 <div class="md:col-span-7">
                     <h2 class="text-lg font-semibold text-[#1d1d1f] mb-3">
                         사진 업로드 <span class="text-[#6e6e73] font-normal">감정할 물품을 촬영하거나 선택하세요.</span>
@@ -161,7 +154,6 @@
                     </div>
                 </div>
 
-                <!-- 우측: 빠른 샘플 프리셋 -->
                 <div class="md:col-span-5">
                     <h2 class="text-lg font-semibold text-[#1d1d1f] mb-3">
                         샘플 시연 <span class="text-[#6e6e73] font-normal">대표 기기로 바로 테스트.</span>
@@ -197,12 +189,10 @@
             </div>
         </section>
 
-        <!-- 스캔 프리뷰 및 감정 결과 섹션 -->
         <section id="analysisSection" class="hidden pt-12 pb-16 border-b border-[#d2d2d7]/60">
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
 
-                <!-- 좌측 Sticky 영역: 제품 이미지 갤러리 프레임 + 세부 상태 진단 -->
                 <div class="md:col-span-6 md:sticky md:top-16 space-y-5">
                     <div class="bg-[#f5f5f7] rounded-[18px] p-5 border border-[#d2d2d7]/50">
                         <div id="imageContainer" class="relative w-full aspect-square bg-white rounded-xl overflow-hidden flex items-center justify-center border border-[#d2d2d7]/40">
@@ -222,7 +212,6 @@
                         </div>
                     </div>
 
-                    <!-- 세부 상태 진단 지표 -->
                     <div class="bg-[#f5f5f7] rounded-[18px] p-5 space-y-4">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-semibold text-[#1d1d1f]">AI 비전 상태 진단</span>
@@ -268,10 +257,8 @@
                     </div>
                 </div>
 
-                <!-- 우측 스크롤 영역: 감정 결과 요약 & 옵션 카드 & 판매 액션 -->
                 <div class="md:col-span-6 space-y-8">
 
-                    <!-- 모델명 & 예상 적정 시세 헤더 -->
                     <div class="pb-6 border-b border-[#d2d2d7]/60">
                         <span id="itemCategoryTag" class="text-xs font-semibold text-[#bf4800]">가치 정밀 감정</span>
                         <h3 id="itemNameDisplay" class="text-2xl sm:text-[28px] font-bold tracking-tight text-[#1d1d1f] mt-1 leading-tight">
@@ -289,7 +276,6 @@
                         </div>
                     </div>
 
-                    <!-- 1. 상태 등급 & 실거래 범주 -->
                     <div>
                         <h4 class="text-base font-semibold text-[#1d1d1f] mb-3">
                             상태 판정. <span class="text-[#6e6e73] font-normal">외관 등급과 거래 가능성.</span>
@@ -310,7 +296,6 @@
                         </div>
                     </div>
 
-                    <!-- 2. 향후 6개월 시세 추이 차트 -->
                     <div>
                         <div class="flex items-baseline justify-between mb-3">
                             <h4 class="text-base font-semibold text-[#1d1d1f]">
@@ -325,13 +310,11 @@
                         </div>
                     </div>
 
-                    <!-- 3. 거래 방식 선택 -->
                     <div class="space-y-4">
                         <h4 class="text-base font-semibold text-[#1d1d1f]">
                             판매 방식 선택. <span class="text-[#6e6e73] font-normal">원하는 거래 방법을 선택하세요.</span>
                         </h4>
 
-                        <!-- 옵션 A: 당근마켓 직거래 브릿지 -->
                         <div class="apple-card p-5 space-y-3">
                             <div class="flex items-start justify-between">
                                 <div>
@@ -352,7 +335,6 @@
                             </div>
                         </div>
 
-                        <!-- 옵션 B: 제휴 파트너 즉시 판매 (3.5% 수수료 모델) -->
                         <div class="apple-card p-5 space-y-3 bg-[#f5f5f7]/50">
                             <div class="flex items-start justify-between">
                                 <div>
@@ -381,7 +363,6 @@
                             </button>
                         </div>
 
-                        <!-- 타 플랫폼 시세 대조 링크 -->
                         <div class="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6e6e73]">
                             <span>실시간 등록 매물 비교:</span>
                             <div class="flex items-center gap-4">
@@ -396,7 +377,6 @@
             </div>
         </section>
 
-        <!-- 최근 감정 히스토리 섹션 (LocalStorage DB 연동) -->
         <section id="historySection" class="pt-12">
             <div class="flex items-baseline justify-between mb-5">
                 <div>
@@ -407,16 +387,13 @@
             </div>
 
             <div id="historyListContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
-                <!-- 자바스크립트로 히스토리 카드 렌더링 -->
             </div>
         </section>
 
     </main>
 
-    <!-- 공식 AI 감정 인증서 모달 -->
     <div id="certificateModal" class="fixed inset-0 bg-black/45 backdrop-blur-sm z-50 flex items-center justify-center hidden px-4 py-6">
         <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#d2d2d7]">
-            <!-- 상단 문서 헤더 -->
             <div class="px-6 pt-5 pb-4 border-b border-[#d2d2d7]/70 flex items-start justify-between sticky top-0 bg-white/95 backdrop-blur-md z-10">
                 <div>
                     <div class="flex items-center gap-1.5">
@@ -431,7 +408,6 @@
             </div>
 
             <div class="p-6 space-y-4">
-                <!-- 문서 식별 번호 및 무결성 검증 메타 바 -->
                 <div class="bg-[#f5f5f7] border border-[#d2d2d7]/60 rounded-xl px-4 py-3 grid grid-cols-2 gap-y-2 gap-x-4 text-[11px]">
                     <div>
                         <span class="text-[#6e6e73] block">감정 일련번호</span>
@@ -451,7 +427,6 @@
                     </div>
                 </div>
 
-                <!-- 감정 대상 품목 정보 -->
                 <div class="border border-[#d2d2d7] p-4 rounded-xl flex items-center gap-4 bg-white">
                     <img id="certItemImg" src="" alt="썸네일" class="w-20 h-20 rounded-lg object-cover border border-[#d2d2d7]/60 shrink-0 bg-[#f5f5f7]">
                     <div class="min-w-0 flex-1">
@@ -463,7 +438,6 @@
                     </div>
                 </div>
 
-                <!-- 종합 판정 등급 및 공식 시세 산출 표 -->
                 <div class="border border-[#d2d2d7] rounded-xl overflow-hidden text-xs">
                     <div class="bg-[#f5f5f7]/80 px-4 py-2 border-b border-[#d2d2d7]/70 flex items-center justify-between">
                         <span class="font-semibold text-[#1d1d1f]">1. 종합 등급 및 시세 산정 내역</span>
@@ -492,7 +466,6 @@
                     </div>
                 </div>
 
-                <!-- 3대 비전 정밀 검수 항목 스코어 -->
                 <div class="border border-[#d2d2d7] rounded-xl overflow-hidden text-xs">
                     <div class="bg-[#f5f5f7]/80 px-4 py-2 border-b border-[#d2d2d7]/70">
                         <span class="font-semibold text-[#1d1d1f]">2. 비전 정밀 진단 세부 지표</span>
@@ -513,13 +486,11 @@
                     </div>
                 </div>
 
-                <!-- AI 전문 감정 소견서 -->
                 <div class="border border-[#d2d2d7] rounded-xl p-4 bg-white space-y-1.5">
                     <span class="text-xs font-semibold text-[#1d1d1f] block">3. AI 비전 감정 소견</span>
                     <p id="certDesc" class="text-xs text-[#6e6e73] leading-relaxed"></p>
                 </div>
 
-                <!-- 공식 인장 및 감정서 활용 안내 -->
                 <div class="bg-[#f5f5f7] rounded-xl p-4 flex items-center justify-between gap-4 border border-[#d2d2d7]/60">
                     <p class="text-[10.5px] text-[#6e6e73] leading-relaxed">
                         무결성 검증 해시와 3대 정밀 진단 리포트가 포함된 <strong class="text-[#1d1d1f] font-semibold">공식 디지털 감정서</strong>를 저장해 보세요. 판매글에 첨부해 구매자 신뢰도를 높이고 빠른 거래 성사를 유도할 수 있습니다. (내부 기판·배터리 등 비가시적 요소는 대면 확인 권장)
@@ -533,7 +504,6 @@
                     </div>
                 </div>
 
-                <!-- 하단 액션 버튼 -->
                 <div class="flex gap-2.5 pt-1">
                     <button onclick="copyCertificateSummary()" class="flex-1 bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-xs py-3 rounded-lg transition-colors">
                         감정서 저장하기
@@ -546,7 +516,6 @@
         </div>
     </div>
 
-    <!-- 제휴 매입처 즉시 매각 신청 모달 -->
     <div id="partnerBuyModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center hidden px-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#d2d2d7] space-y-4">
             <div class="flex justify-between items-center">
@@ -587,13 +556,11 @@
     </div>
 
     <script>
-        // Cloudflare Worker 연결 주소
-        const WORKER_API_URL = 'https://valuescan-api.kdsjjang3.workers.dev';
+        const WORKER_API_URL = 'https://script.google.com/macros/s/AKfycbzSFeIwjfF6TE3jMokOVNDQz_VFSqttyOdzx4e854xJVr2pxbQ54KhyNzdusEBuxRoGkA/exec';
 
         let valueTrendChart = null;
         let currentItemData = null;
 
-        // 국내 중고거래 실거래가 및 최근 3개월 실거래 추이
         const presets = {
             iphone: {
                 name: "애플 아이폰 15 프로 256GB (내추럴 티타늄)",
@@ -868,10 +835,9 @@
 }`;
 
             try {
-                // Cloudflare Worker 서버를 경유해 유료 Gemini API 호출
                 const response = await fetch(WORKER_API_URL, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({
                         contents: [{
                             parts: [
