@@ -4,12 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ValueScan — AI 물품 가치 & 중고 시세 측정</title>
-    <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7438384405872849"
          crossorigin="anonymous"></script>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         tailwind.config = {
@@ -55,7 +52,7 @@
         .apple-card {
             border: 1px solid #d2d2d7;
             border-radius: 12px;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
         }
 
         .apple-card:hover {
@@ -65,6 +62,11 @@
         .apple-card-active {
             border: 2px solid #0071e3;
             border-radius: 12px;
+        }
+
+        .dropzone-dragging {
+            border: 2px dashed #0071e3 !important;
+            background-color: rgba(0, 113, 227, 0.06) !important;
         }
 
         .scan-laser {
@@ -142,15 +144,15 @@
                     <h2 class="text-lg font-semibold text-[#1d1d1f] mb-3">
                         사진 업로드 <span class="text-[#6e6e73] font-normal">감정할 물품을 촬영하거나 선택하세요.</span>
                     </h2>
-                    <div onclick="document.getElementById('imageFileInput').click()" class="apple-card bg-[#f5f5f7]/60 hover:bg-[#f5f5f7] p-8 sm:p-10 text-center cursor-pointer flex flex-col items-center justify-center min-h-[210px]">
-                        <input type="file" id="imageFileInput" accept="image/*" capture="environment" class="hidden" onchange="handleFileUpload(event)">
-                        <div class="w-11 h-11 rounded-full bg-white border border-[#d2d2d7] flex items-center justify-center mb-3.5 text-[#1d1d1f]">
+                    <div id="uploadDropZone" onclick="document.getElementById('imageFileInput').click()" class="apple-card bg-[#f5f5f7]/60 hover:bg-[#f5f5f7] p-8 sm:p-10 text-center cursor-pointer flex flex-col items-center justify-center min-h-[210px]">
+                        <input type="file" id="imageFileInput" accept="image/*" class="hidden" onchange="handleFileUpload(event)">
+                        <div class="w-11 h-11 rounded-full bg-white border border-[#d2d2d7] flex items-center justify-center mb-3.5 text-[#1d1d1f] pointer-events-none">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                             </svg>
                         </div>
-                        <p class="text-sm font-semibold text-[#1d1d1f]">여기를 눌러 물품 사진 업로드</p>
-                        <p class="text-xs text-[#6e6e73] mt-1">스마트폰, 콘솔, 그래픽카드, 음향기기 및 생활용품 지원</p>
+                        <p id="dropZoneTitle" class="text-sm font-semibold text-[#1d1d1f] pointer-events-none">클릭하거나 사진을 여기로 끌어다 놓으세요</p>
+                        <p class="text-xs text-[#6e6e73] mt-1 pointer-events-none">모바일 갤러리·카메라 촬영 및 PC 드래그 앤 드롭 지원</p>
                     </div>
                 </div>
 
@@ -615,7 +617,44 @@
         window.onload = () => {
             initChart();
             renderHistory();
+            setupDragAndDrop();
         };
+
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById('uploadDropZone');
+            const titleEl = document.getElementById('dropZoneTitle');
+            if (!dropZone) return;
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropZone.classList.add('dropzone-dragging');
+                    if (titleEl) titleEl.innerText = '여기에 사진을 놓으면 바로 분석합니다';
+                });
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropZone.classList.remove('dropzone-dragging');
+                    if (titleEl) titleEl.innerText = '클릭하거나 사진을 여기로 끌어다 놓으세요';
+                });
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                const files = e.dataTransfer?.files;
+                if (!files || files.length === 0) return;
+
+                const file = files[0];
+                if (!file.type.startsWith('image/')) {
+                    alert('이미지 파일(JPG, PNG, WEBP 등)만 업로드할 수 있습니다.');
+                    return;
+                }
+                processImageFile(file);
+            });
+        }
 
         function initChart() {
             const ctx = document.getElementById('valueTrendChart').getContext('2d');
@@ -786,16 +825,19 @@
             reader.readAsDataURL(file);
         }
 
-        function handleFileUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
+        function processImageFile(file) {
             startScanUI('', "사진 압축 및 이미지 인코딩 중...");
 
             compressImage(file, function(compressedDataUrl) {
                 document.getElementById('itemPreviewImg').src = compressedDataUrl;
                 analyzeWithGeminiAPI(file, compressedDataUrl, 0);
             });
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            processImageFile(file);
         }
 
         async function analyzeWithGeminiAPI(file, dataUrl, retryCount = 0) {
